@@ -2,22 +2,19 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  serverExternalPackages: ["got-scraping", "header-generator"],
-  outputFileTracingIncludes: {
-    '/*': [
-      'node_modules/header-generator/data_files/**/*',
-    ],
-  },
-  images: {
-    remotePatterns: [
+  async headers() {
+    return [
       {
-        protocol: "https",
-        hostname: "image.tmdb.org",
-        pathname: "/t/p/**",
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
       },
-    ],
+    ];
   },
-  //allowedDevOrigins: ["192.168.1.7", "192.168.1.7:3000"],
 };
 
 export default nextConfig;
